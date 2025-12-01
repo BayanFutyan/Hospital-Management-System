@@ -1,0 +1,152 @@
+CREATE TABLE IF NOT EXISTS hospital.login
+(
+    uname character varying(100) COLLATE pg_catalog."default" NOT NULL,
+    birthdate date,
+    ssn character(11) COLLATE pg_catalog."default" NOT NULL,
+    apassword character varying(100) COLLATE pg_catalog."default" NOT NULL,
+    email character varying(100) COLLATE pg_catalog."default" NOT NULL,
+    gender character varying(20) COLLATE pg_catalog."default",
+    itype character varying(100) COLLATE pg_catalog."default",
+    essnstaff character varying(11) COLLATE pg_catalog."default",
+    CONSTRAINT login_ssn_pk PRIMARY KEY (ssn),
+    CONSTRAINT login_email_key UNIQUE (email),
+    CONSTRAINT login_uname_key UNIQUE (uname),
+    CONSTRAINT login_essnstaff_fkey FOREIGN KEY (essnstaff)
+        REFERENCES hospital.staff (essnstaff) MATCH SIMPLE
+        ON UPDATE CASCADE
+        ON DELETE SET NULL
+)
+
+TABLESPACE pg_default;
+
+ALTER TABLE IF EXISTS hospital.login
+    OWNER to aisha;
+
+
+
+CREATE TABLE IF NOT EXISTS hospital.department
+(
+    departmentid numeric NOT NULL,
+    departmentname character varying(100) COLLATE pg_catalog."default",
+    stafftype character varying(100) COLLATE pg_catalog."default" NOT NULL,
+    departmentaddress character varying(150) COLLATE pg_catalog."default",
+    departmentservices character varying(300) COLLATE pg_catalog."default",
+    countofrooms integer,
+    CONSTRAINT department_stafftype_pk PRIMARY KEY (stafftype),
+    CONSTRAINT department_departmentid_key UNIQUE (departmentid)
+)
+
+TABLESPACE pg_default;
+
+ALTER TABLE IF EXISTS hospital.department
+    OWNER to aisha;
+
+
+
+
+
+CREATE TABLE IF NOT EXISTS hospital.history
+(
+    patientname character varying(300) COLLATE pg_catalog."default",
+    enterdate date,
+    exitdate date,
+    cost numeric,
+    patientdesease character varying(300) COLLATE pg_catalog."default",
+    payornot boolean,
+    serialinput integer NOT NULL DEFAULT nextval('hospital.history_serialinput_seq'::regclass),
+    patientssn character varying(11) COLLATE pg_catalog."default",
+    CONSTRAINT history_serialinput_pk PRIMARY KEY (serialinput),
+    CONSTRAINT history_patientssn_fkey FOREIGN KEY (patientssn)
+        REFERENCES hospital.patient (patientssn) MATCH SIMPLE
+        ON UPDATE CASCADE
+        ON DELETE SET NULL
+)
+
+TABLESPACE pg_default;
+
+ALTER TABLE IF EXISTS hospital.history
+    OWNER to aisha;
+
+
+
+
+CREATE TABLE IF NOT EXISTS hospital.patient
+(
+    patientname character varying(300) COLLATE pg_catalog."default",
+    patientssn character varying(11) COLLATE pg_catalog."default" NOT NULL,
+    address character varying(150) COLLATE pg_catalog."default",
+    gender character varying(10) COLLATE pg_catalog."default",
+    birthdate date,
+    materialstatus character varying(50) COLLATE pg_catalog."default",
+    CONSTRAINT patient_patientssn_pk PRIMARY KEY (patientssn)
+)
+
+TABLESPACE pg_default;
+
+ALTER TABLE IF EXISTS hospital.patient
+    OWNER to aisha;
+
+
+
+
+CREATE TABLE IF NOT EXISTS hospital.staff
+(
+    workinghours numeric,
+    essnstaff character varying(11) COLLATE pg_catalog."default" NOT NULL,
+    stafftype character varying(100) COLLATE pg_catalog."default",
+    salary numeric,
+    joindate date,
+    langueges character varying(100) COLLATE pg_catalog."default",
+    experiance character varying(100) COLLATE pg_catalog."default",
+    birthdate date,
+    phone character varying(11) COLLATE pg_catalog."default",
+    email character varying(100) COLLATE pg_catalog."default",
+    username character varying(100) COLLATE pg_catalog."default",
+    patientssn character varying(11) COLLATE pg_catalog."default",
+    CONSTRAINT staff_essnstaff_pk PRIMARY KEY (essnstaff),
+    CONSTRAINT staff_patientssn_fkey FOREIGN KEY (patientssn)
+        REFERENCES hospital.patient (patientssn) MATCH SIMPLE
+        ON UPDATE CASCADE
+        ON DELETE SET NULL,
+    CONSTRAINT staff_stafftype_fkey FOREIGN KEY (stafftype)
+        REFERENCES hospital.department (stafftype) MATCH SIMPLE
+        ON UPDATE CASCADE
+        ON DELETE SET NULL
+)
+
+TABLESPACE pg_default;
+
+ALTER TABLE IF EXISTS hospital.staff
+    OWNER to aisha;
+
+
+
+INSERT INTO hospital.department(
+	departmentid, departmentname, stafftype, departmentaddress, departmentservices, countofrooms)
+	VALUES ('11', 'ai', '0', 'aa', 'am', '50');
+
+
+
+
+INSERT INTO hospital.history(
+	patientname, enterdate, exitdate, cost, patientdesease, payornot, serialinput, patientssn)
+	VALUES ('aa', '30-5-2000','1-1-2001', '30', 'am', 'true','1', '123');
+
+
+
+INSERT INTO hospital.login(
+	uname, birthdate, ssn, apassword, email, gender, itype, essnstaff)
+	VALUES ('aa', '20-5-1000','123456789', '1234566779','a@a', 'male', '1', '12345678');
+
+
+
+
+
+INSERT INTO hospital.patient(
+	patientname, patientssn, address, gender, birthdate, materialstatus)
+	VALUES ('a', '123456','12', 'female', '20-10-2999', 's');
+
+
+INSERT INTO hospital.staff(
+	workinghours, essnstaff, stafftype, salary, joindate, langueges, experiance, birthdate, phone, email, username, patientssn)
+	VALUES ('12', '12345678', '2', '5000', '20-5-2009','aa', 'dd', '9-8-2000', '059874234', 'g@g', 'mn', '12344566');

@@ -1,0 +1,9 @@
+"departmentid","departmentname","stafftype","departmentaddress","departmentservices","countofrooms"
+"1","Admin","0",NULL,NULL,NULL
+"56","reception","1",NULL,NULL,NULL
+"987",NULL,"2",NULL,NULL,NULL
+"32",NULL,"3",NULL,NULL,NULL
+"123",NULL,"4",NULL,NULL,NULL
+"121",NULL,"5",NULL,NULL,NULL
+"789",NULL,"6",NULL,NULL,NULL
+"555",NULL,"7",NULL,NULL,NULL

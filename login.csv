@@ -1,0 +1,6 @@
+"uname","birthdate","ssn","apassword","email","gender","itype","essnstaff"
+"username","2000-08-15","123456     ","12345678","email@email.email","Female","0",NULL
+"reception1","2000-08-31","123457     ","123457","a@a.a","Male","1",NULL
+"test1","2000-08-03","123458     ","123456789","a@a.com","Male","2",NULL
+"aisha","2003-08-03","12354      ","123456","awef567","female","3",NULL
+"a","2000-02-04","1345       ","678","a@vf","female","1",NULL
